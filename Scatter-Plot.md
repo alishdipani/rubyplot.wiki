@@ -55,4 +55,5 @@ end
 run()
 ```
 
-Saving the figure for the scatter plot for the points (10,150),(12,100),(74,57) and (65,46) gives the output:
+Saving the figure for the scatter plot for the points (10,150),(12,100),(74,57) and (65,46) gives the output:  
+![scatter plot](https://drive.google.com/uc?export=view&id=1Tp0yNnUkOMfd9mra9JTHl0gD7k3RSHPc)
