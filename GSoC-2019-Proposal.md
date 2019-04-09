@@ -60,6 +60,20 @@ The deliverables of the project would be as follows:
   
 ## Approach  
 ### Imagemagick Support  
+Currently Rubyplot supports only GR back-end and has a back-end agnostic frontend. I will add support for Magick back-end so that all the plots can be plotted using Magick back-end.  
+  
+**Comparison with GR**: GR is written in C and had no Ruby bindings, [Pranav Garg](https://github.com/pgtgrly) created the base of Rubyplot which had ruby bindings for GR so the library supported only GR back-end as his GSoC 2018 project. In the case of Imagemagick, [rmagick](https://github.com/rmagick) library already has ruby bindings for Imagemagick. Hence, rmagick will be used for basic functions. For creating custom functions, I will make the necessary ruby bindings for Imagemagick.  
+  
+**Creating the backend**:Each plot is just a collection of basic functions which are performed by the back-end, for example scatter plot uses back-end to draw markers, line plot uses back-end to draw a simple line. So, I will code these basic functions using rmagick, the front-end is already present in the artist layer. As a deliverable these plots will be supported by the Magick back-end: scatter plot, area plot, bar plot, bubble plot, candle-stick plot, histogram, line plot, error bars, violin plot and grouped box plot.  
+All these plots use basic functions implemented in back-end like draw_markers, draw_circle, draw_line, etc. In addition to these basic functions there are some important functions which are required for the plots which will also be coded in the back-end, these functions are:  
+* draw_axes, draw_x_axis and draw_y_axis: These functions draw the X and the Y axes of the plot. In GR back-end, functions for creating the axes are already present whereas in Magick these axes will be made by plotting lines on the canvas. In the front-end there a two functions, one for plotting X axis and one for plotting Y axis, this gives the user independence to draw only one axis if desired, the draw_axes function uses these functions to plot the axes. The draw_x_axis function does not require y coordinates and is independent, combining draw_x_axis and draw_y_axis functions in GR is convenient as it already has inbuilt functions for drawing the axes whereas in Magick, a new draw_axes function will be made to use the X and Y axis functions and combine these to create the axes. A psuedo-code to plot the axes would be:  
+```ruby
+# This is just a rough example to create the axes
+axes = Magick::Draw.new # This creates a new Draw object
+axes.ployline(origin_x,origin_y,max_x,origin_y, origin_x,origin_y,min_x,origin_y, origin_x,origin_y,origin_x,max_y, origin_x,origin_y,origin_x,min_y) # polyline function creates a line and takes in input as x and y coordinates i.e. x1,y1,x2,y2,....xN,yN
+axes.draw(canvas) # drawing this Draw objet on the canvas
+```
+* within_window: This is a general function used in the basic functions like 
   
 ### Plotting function  
   
