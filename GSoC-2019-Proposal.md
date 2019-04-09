@@ -44,7 +44,11 @@ I have not participated in GSoC before.
 
 ## Title
 
+Adding Magick back-end support and iruby integration to Rubyplot.
+
 ## Abstract
+
+Rubyplot only supports GR back-end, my project is to extend this support to Magick back-end, adding plot function to Rubyplot and integration with iruby notebooks. This project will greatly enhance the plotting interface of Rubyplot and pave the way for much greater expansion and allow users to test and debug their code easily. 
 
 ## Background  
 
@@ -116,20 +120,37 @@ I will revise the basics of Ruby. I will learn more about the GR and the Magick 
 I will study about iruby notebooks and will create a more detailed timeline after interacting with the mentors. I plan to stay active in discussions about Rubyplot as well as other projects in Sciruby. I will interact with the community, the mentors and the other students having different projects.
   
 ## Coding Period  
-Week 1 (27 May - 2 June): Working on implementing the back-end functions within_window and the functions to draw X and Y axes. Creating rspec tests and documentation for these functions.  
-Week 2 (3 June - 9 June): Creating back-end functions and integrating these plots: scatter plot,   
-Week 3 (10 June - 16 June):  
-Week 4 (17 June - 23 June):  
-Phase 1 Evaluation (24 June - 28 June):
-Week 5 and 6 (29 June - 7 July):  
-Week 7 (8 July - 14 July):  
-Week 8 (15 July - 21 July):
-Phase 2 Evaluations (22 July - 26 July):  
-Week 9 (27 July - 28 July): 
-Week 10 (29 July - 4 August):  
-Week 11(5 August - 11 August):  
-Week 12 (12 August - 18 August):  
-Final Evaluations (19 August - 26 August):
+**Week 1 (27 May - 2 June):**  
+Working on implementing the back-end functions within_window and the functions to draw X and Y axes. Creating rspec tests and documentation for these functions.  
+**Week 2 (3 June - 9 June):**  
+Creating back-end functions and adding support for these plots: scatter plot, area plot and bar plot. Creating rspec tests and documentation for these plots.  
+**Week 3 (10 June - 16 June):**  
+Creating back-end functions and adding support for these plots: bubble plot, candle-stick, histogram. Creating rspec tests and documentation for these plots.  
+**Week 4 (17 June - 23 June):**  
+Creating back-end functions and adding support for these plots: line plot, error bars and violin plot. Creating rspec tests and documentation for these plots.  
+**Phase 1 Evaluation (24 June - 28 June):**  
+Improving documentation and test, submission for evaluation.  
+**Week 5 and 6 (29 June - 7 July):**  
+Creating back-end functions and adding support for grouped box plot. Creating rspec tests and documentation for these plots. Creating tests for multiple subplots. Improving documentation for plots.  
+**Week 7 (8 July - 14 July):**  
+Adding plot function for Magick back-end. Creating tests and documentation for plot function.  
+**Week 8 (15 July - 21 July):**  
+Adding plot function for GR back-end. Creating tests and documentation for plot function.  
+**Phase 2 Evaluations (22 July - 26 July):**  
+Improving documentation and tests. Submission for evaluation.  
+**Week 9 (27 July - 28 July):**  
+Writing tests for plot function for both Magick and GR back-end.  
+**Week 10 (29 July - 4 August):**  
+Integrating iruby notebooks with Rubyplot with support for Magick back-end.  
+**Week 11(5 August - 11 August):**  
+Extending Rubyplot support to GR back-end. Testing and documentation for inline plotting in iruby notebooks.  
+**Week 12 (12 August - 18 August):**  
+Improving documentation, creating tutorials for users and writing developer notes and instructions for new developers for an easy start with the library development.  
+**Final Evaluations (19 August - 26 August):**  
+Submission for Final Evaluation.
+
+## Post GSoC  
+I would like to continue development of Rubyplot to add more plots and more back-ends. I plan to stay active in the SciRuby community and start working on other ongoing projects as well.  
 
   
 
@@ -141,6 +162,8 @@ In the long term this language would allow the users to focus more on their rese
 I like to read about upcoming technologies like new devices, new applications, etc. In my free time, I like to play computer games and listening to heavy metal music. I would like to pursue research on Artificial Intelligence and Neuroscience.
 
 **16. What else do you think we should have asked but didn't? Propose a question of your own and answer it here.**  
+* Why GSoC and what do expect to gain from this experience?   
+Apart from gaining the prestigious title of a GSoCer, I plan to gain a low of knowledge and experience from this program. GSoC is the perfect program for someone to get started with open source development. I want to get started with open source development to work on projects which are used by a lot of people, improve my software development skills and my coding skills and to be a part of open source community and help others to get started with their journey with open source software development as well.  
 
 **17. Bonus question: One aim of the Ruby Science Foundation (SciRuby) is to increase diversity in open source science software development. How do we get more women interested in open source software development and science? How do we get more people from underrepresented groups involved?**  
 Programs like Google summer of code for women and underrepresented groups would be a very good way to increase diversity in open source science software development. Another good way would be to promote women and people from underrepresented groups who are involved in development to inspire others, creating an interactive application to introduce people to open source science software development would be a very good resource for them to get started with open source development. Support and help from the community is also a crucial aspect to get people to start open source science software development as many people start it but are demotivated soon and discontinue, support and motivation from a friendly community would encourage people to continue open source science software development and even inspire more people to start with it.
