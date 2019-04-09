@@ -26,7 +26,7 @@ I am a third year undergraduate student at BITS Pilani, K.K. Birla Goa Campus pu
 I had documented an earlier version of Rubyplot including working of the library band explaining it with an example which was built by Pranav Garg as a part of GSoC 2018 which can be found [here](https://github.com/pgtgrly/GRruby-extension/wiki). I also made a small scatter plot example using Magick backend which can be found here.  
 
 **7. What other commitments do you have this summer aside from GSoC? What obstacles do you foresee this summer as far as contributing the full forty hours per week during the GSoC period?**  
-I will attend a conference organized by Intel from 30th May to 2nd June, apart from this I have no other commitments this summer. I will compensate for my absence by starting early i.e. during the community bonding period itself.  
+I will attend a conference organized by Intel from 12th June to 16th June, apart from this I have no other commitments this summer. I will compensate for my absence by dedicating more than 40 hours every week.  
 
 **8. Are you planning any fun vacations this summer?**  
 No.  
@@ -98,15 +98,40 @@ $canvas.display
 This code displays a popup with a circle in the center as defined in the code.  
 ![plotted circle](https://drive.google.com/uc?export=view&id=1yGslx1MD2F7rjl3-Q5hB0soLXQf7AqPu)  
   
-* GR: The C function `updatews()` updates the GR workspace and shows the plot. This feature was implemented in the [previous version of the library](https://github.com/pgtgrly/GRruby-extension) by Pranav Garg. I will take inspiration from his implementation and will create ruby binding for this C function to create the plot function.  
+* GR: The C function `gr_updatews()` updates the GR workspace and shows the plot. This feature was implemented in the [previous version of the library](https://github.com/pgtgrly/GRruby-extension) by Pranav Garg. I will take inspiration from his implementation and will create ruby binding for this C function to create the plot function.  
   
 Using the corresponding inbuilt functions in the back-end, the plot function will be created to view a plot before saving.
   
 ### Integration with iruby notebooks  
   
-
+To allow easy testing and debugging of code, instead of compiling the whole code, compiling small snippets of code would be helpful. iruby notebooks allow compiling small snippets of the code. Currently, iruby notebooks do not support Rubyplot and hence I will integrate iruby notebooks with rubyplot such that the user can use the plot function to plot a graph in the notebook itself i.e. inline plotting. This would be inspired by Matplotlib's inline plotting in IPython notebooks. Integration for both Magick and GR back-ends will be added.  
+This will require adding plotting support in iruby notebook and does not require any changes in Rubyplot.
 
 **13. Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**  
+This is a rough timeline and I will add more details to the timeline as the project proceeds. The timeline is as follows:  
+## Application Review Period  
+I will revise the basics of Ruby. I will learn more about the GR and the Magick back-ends. I will get myself more familiarized with the current Rubyplot.
+  
+## Community Bonding Period  
+I will study about iruby notebooks and will create a more detailed timeline after interacting with the mentors. I plan to stay active in discussions about Rubyplot as well as other projects in Sciruby. I will interact with the community, the mentors and the other students having different projects.
+  
+## Coding Period  
+Week 1 (27 May - 2 June): Working on implementing the back-end functions within_window and the functions to draw X and Y axes. Creating rspec tests and documentation for these functions.  
+Week 2 (3 June - 9 June): Creating back-end functions and integrating these plots: scatter plot,   
+Week 3 (10 June - 16 June):  
+Week 4 (17 June - 23 June):  
+Phase 1 Evaluation (24 June - 28 June):
+Week 5 and 6 (29 June - 7 July):  
+Week 7 (8 July - 14 July):  
+Week 8 (15 July - 21 July):
+Phase 2 Evaluations (22 July - 26 July):  
+Week 9 (27 July - 28 July): 
+Week 10 (29 July - 4 August):  
+Week 11(5 August - 11 August):  
+Week 12 (12 August - 18 August):  
+Final Evaluations (19 August - 26 August):
+
+  
 
 **14. What is one long-term vision for something you'd like scientific software to be able to do. Think big picture, not necessarily realistic in the short term.**  
 I would like the scientific software to be easy to use, platform independent and it should remove the language barrier i.e. there should be only a single programming language which is just like natural language which combines all the benefits of the programming languages currently present. This language should also have inbuilt algorithms and functions which are used the most. It should also be able more hardware friendly and should be able to use the hardware present efficiently.
