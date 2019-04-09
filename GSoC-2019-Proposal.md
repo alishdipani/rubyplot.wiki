@@ -42,6 +42,30 @@ I have not participated in GSoC before.
 
 **12. Please propose a project you would like to work on. Successful proposals will require advanced planning, communication with the project administrators and mentors, and likely a great deal of research on specific methods for achieving your project goals (e.g., what algorithms will you use? What frameworks?). A good place to start is the [Ideas Page](https://github.com/SciRuby/sciruby/wiki/Google-Summer-of-Code-2018-Ideas). You should also consider lurking on our IRC channel (#sciruby on FreeNode), various Gitter channels (check repo pages) and slack ([https://sciruby-slack.herokuapp.com/](https://sciruby-slack.herokuapp.com/)). Participation in listserv discussions is strongly recommended.**  
 
+## Title
+
+## Abstract
+
+## Background  
+
+Rubyplot is a plotting library for ruby inspired from the library [Matplotlib](https://matplotlib.org/) for Python. The aim for creating such a library is to create a platform-independent library to be used with ruby for scientific computing and web development. For this library to be platform-independent, it should support multiple back-ends commonly used. The front-end should be back-end agnostic. Currently, Rubyplot has been designed in such a way that the front-end is back-end agnostic but currently it supports only GR back-end. I plan to extend the back-end support to another commonly used back-end [ImageMagick](https://www.imagemagick.org/).  
+Further to develop this library to be used in development and applications, it should allow easy plotting, testing and debugging of plots. For this purpose, if a user can see the plot before saving it, this would save the user's time by allowing easy debugging before final plotting and saving. Currently, the library does not support viewing a plot and supports only saving the image directly. I plan extend the library and create a plot function inspired from Matplotlib's [plot function](https://matplotlib.org/api/_as_gen/matplotlib.pyplot.plot.html). This function should support all the back-ends and hence I will implement both GR and Magick back-ends for this function.  
+Further, while developing a large scale application or a program, debugging is time-consuming as one needs to compile the whole program again for just a small change. This difficulty can be overcome if the user can compile and test small parts of code before testing the change with the whole program. [iruby notebooks](https://github.com/SciRuby/iruby) allow such development and support compiling of small snippets of code instead of compiling the whole program. While plotting and making graphs, having such support would allow the user to test and debug the code easily. Currently, iruby notebooks do not support Rubyplot. I plan to integrate Rubyplot with iruby notebooks to allow the easy debugging and testing. iruby notebooks will support all the back-ends and also viewing of plots in the notebook itself, hence I will integrate the both GR and Magick backend with iruby notebook supporting inline plotting as well.  
+  
+## Deliverables:  
+The deliverables of the project would be as follows:  
+1. **ImageMagick support**:  Support for Imagemagick back-end will be added in addition to the currently supported back-end GR, the front-end of the library will be back-end agnostic and the current overall integrity of the library will be preserved.
+2. **Plotting function**: A new feature will be added which will allow viewing of a plot without saving it. This plot function will be back-end agnostic and hence will support both GR and Magick back-end.
+3. **Integration with iruby notebooks**: Rubyplot will be integrated with iruby notebooks supporting all backends and allowing inline plotting.  
+  
+## Approach  
+### Imagemagick Support  
+  
+### Plotting function  
+  
+### Integration with iruby notebooks  
+  
+
 
 **13. Please provide a specific timeline for your project from application period until pencils-down. What benchmarks will you set for yourself? The greater the detail on this question and the previous, the better.**  
 
