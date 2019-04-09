@@ -73,9 +73,30 @@ axes = Magick::Draw.new # This creates a new Draw object
 axes.ployline(origin_x,origin_y,max_x,origin_y, origin_x,origin_y,min_x,origin_y, origin_x,origin_y,origin_x,max_y, origin_x,origin_y,origin_x,min_y) # polyline function creates a line and takes in input as x and y coordinates i.e. x1,y1,x2,y2,....xN,yN
 axes.draw(canvas) # drawing this Draw objet on the canvas
 ```
-* within_window: This is a general function used in the basic functions like 
+* within_window: This is a general function used in the basic functions like draw_lines, draw_circle, etc. This function selects a subspace of the space to draw the lines, circles, etc. It chooses the subspace which is of interest to the plot i.e. between minimum and maximum values of the coordinates so that the visibility and appearance of the plot is improved. If we have only a small nearby values and we choose a very large space, the plot would not make sense as those points would appear very close or even inseparable. For this function GR uses two inbuilt functions, *setwindow* which selects the rectangular subspace which will be displayed and *setviewport* which selects the rectangular subspace in which the user wishes to draw.  
+There are no such functions present in Magick and so I will make a function similar to within_window.  
+  
+Apart from these functions, Magick also lacks basic options for plots for example different types of markers in scatter plot, in GR different inbuilt types are present for marker types like star, plus, etc. I will create code for any such options required by using the basic Magick functions for example, creating plus by using lines.  
+So, all these functions together will be integrated with the already existing front-end to plot the graphs.
   
 ### Plotting function  
+To allow better testing and debugging, viewing a plot before saving it would be helpful. Currently, Rubyplot does not have any function to view a plot and the user has to directly save the plot by writing it into an image. So, I will implement a plot function inspired from Matplotlib's plot function which will allow users to see a plot. The front-end for this function will be created in the artist layer which will be back-end agnostic. For viewing the plot each back-end has their own inbuilt functions:
+* Magick: Magick has the view function which allows a user to see the plot. For example,
+```ruby
+require 'rmagick'
+$canvas_height = 100
+$canvas_width = 100
+$canvas = Magick::ImageList.new
+$canvas.new_image($canvas_height, $canvas_width, Magick::HatchFill.new('white', 'gray90'))
+
+draw_circle = Magick::Draw.new
+draw_circle.circle(50,50, 70,50)
+draw_circle.draw($canvas)
+
+$canvas.display
+```
+This code displays a popup with a circle in the center as defined in the code.  
+![plotted circle](https://drive.google.com/file/d/1yGslx1MD2F7rjl3-Q5hB0soLXQf7AqPu/view?usp=sharing)
   
 ### Integration with iruby notebooks  
   
