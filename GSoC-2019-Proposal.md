@@ -59,7 +59,7 @@ Further, while developing a large scale application or a program, debugging is t
 ## Deliverables:  
 The deliverables of the project would be as follows:  
 1. **ImageMagick support**:  Support for Imagemagick back-end will be added in addition to the currently supported back-end GR, the front-end of the library will be back-end agnostic and the current overall integrity of the library will be preserved.
-2. **Plotting function**: A new feature will be added which will allow viewing of a plot without saving it. This plot function will be back-end agnostic and hence will support both GR and Magick back-end.
+2. **Plotting and show function**: A new **plot** function will be added which plots markers (for example circles) to form a scatter plot or a line plot with just the points as inputs. A new function **show** will be added which will allow viewing of a plot without saving it. This plot function will be back-end agnostic and hence will support both GR and Magick back-end.
 3. **Integration with iruby notebooks**: Rubyplot will be integrated with iruby notebooks supporting all backends and allowing inline plotting.  
   
 ## Approach  
@@ -83,8 +83,11 @@ There are no such functions present in Magick and so I will make a function simi
 Apart from these functions, Magick also lacks basic options for plots for example different types of markers in scatter plot, in GR different inbuilt types are present for marker types like star, plus, etc. I will create code for any such options required by using the basic Magick functions for example, creating plus by using lines.  
 So, all these functions together will be integrated with the already existing front-end to plot the graphs.
   
-### Plotting function  
-To allow better testing and debugging, viewing a plot before saving it would be helpful. Currently, Rubyplot does not have any function to view a plot and the user has to directly save the plot by writing it into an image. So, I will implement a plot function inspired from Matplotlib's plot function which will allow users to see a plot. The front-end for this function will be created in the artist layer which will be back-end agnostic. For viewing the plot each back-end has their own inbuilt functions:
+### Plot function  
+The line plot and the scatter plot are basically the same as they both just plot points. The line plot has points which are close enough to look like a line whereas in scatter plot the points are separated. To combine these plots, I will implement a plot function which  plots markers for points with just the points as inputs, if the points are close the plot will look like a line and if not it will be a scatter plot.
+  
+### Show function  
+To allow better testing and debugging, viewing a plot before saving it would be helpful. Currently, Rubyplot does not have any function to view a plot and the user has to directly save the plot by writing it into an image. So, I will implement a show function inspired from Matplotlib's plot function which will allow users to see a plot. The front-end for this function will be created in the artist layer which will be back-end agnostic. For viewing the plot each back-end has their own inbuilt functions:
 * Magick: Magick has the view function which allows a user to see the plot. For example,
 ```ruby
 require 'rmagick'
@@ -133,13 +136,13 @@ Improving documentation and test, submission for evaluation.
 **Week 5 and 6 (29 June - 7 July):**  
 Creating back-end functions and adding support for grouped box plot. Creating rspec tests and documentation for these plots. Creating tests for multiple subplots. Improving documentation for plots.  
 **Week 7 (8 July - 14 July):**  
-Adding plot function for Magick back-end. Creating tests and documentation for plot function.  
+Adding plot and show functions for Magick back-end. Creating tests and documentation for the functions.  
 **Week 8 (15 July - 21 July):**  
-Adding plot function for GR back-end. Creating tests and documentation for plot function.  
+Adding plot and show functions for GR back-end. Creating tests and documentation for the functions.  
 **Phase 2 Evaluations (22 July - 26 July):**  
 Improving documentation and tests. Submission for evaluation.  
 **Week 9 (27 July - 28 July):**  
-Writing tests for plot function for both Magick and GR back-end.  
+Writing tests for plot and show functions for both Magick and GR back-end.  
 **Week 10 (29 July - 4 August):**  
 Integrating iruby notebooks with Rubyplot with support for Magick back-end.  
 **Week 11(5 August - 11 August):**  
