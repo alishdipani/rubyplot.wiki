@@ -124,33 +124,57 @@ I will study about iruby notebooks and will create a more detailed timeline afte
   
 ## Coding Period  
 **Week 1 (27 May - 2 June):**  
-Working on implementing the back-end functions within_window and the functions to draw X and Y axes. Creating rspec tests and documentation for these functions.  
+31 May : Correcting the transform function.  
+1 June : Implementing Major and minor ticks in the X-axis and Y-axis.  
+2 June - 4 June : Finding an alternative in Magick backend for the within_window function in GR backend.    
 **Week 2 (3 June - 9 June):**  
-Creating back-end functions and adding support for these plots: scatter plot, area plot and bar plot. Creating rspec tests and documentation for these plots.  
+5 June - 6 June : Writing documentation and tests for the functions to draw X and Y axes, within_window and other functions.  
+7 June - 8 June : Working on scatter plot, implementing different types of markers and shifting draw circle marker to backend (currently uses frontend). Improving draw_circle function.  
+9 June : Checking draw_polygon function, area plot and writing tests and documentation for area plot.  
 **Week 3 (10 June - 16 June):**  
-Creating back-end functions and adding support for these plots: bubble plot, candle-stick, histogram. Creating rspec tests and documentation for these plots.  
+10 June : Checking draw_rectangle function, bar plot and writing tests and documentation for bar plot.  
+11 June : Checking bubble plot and writing tests and documentation for bubble plot.  
+12 June : Checking candle-stick plot and writing tests and documentation for candle-stick plot.  
+13 June - 16 June : Unavailable to work, attending Intel student ambassador summit at Bangalore.  
 **Week 4 (17 June - 23 June):**  
-Creating back-end functions and adding support for these plots: line plot, error bars and violin plot. Creating rspec tests and documentation for these plots.  
+17 June : Checking histogram and writing tests and documentation for histogram.  
+18 June : Checking line plot and writing tests and documentation for line plot.  
+19 June - 20 June : Implementing draw_arrow function, Error bar plot and writing tests and documentation for it. Adding arrows to end of axes.  
+21 June - 22 June : Implementing box plot and writing tests and documentation for it.  
+23 June - 24 June : Implementing violin plot and writing tests and documentation for it.  
 **Phase 1 Evaluation (24 June - 28 June):**  
-Improving documentation and test, submission for evaluation.  
+24 June - 28 June : Testing every plot and function, improving documentation and submission.  
 **Week 5 and 6 (29 June - 7 July):**  
-Creating back-end functions and adding support for grouped box plot. Creating rspec tests and documentation for these plots. Creating tests for multiple subplots. Improving documentation for plots.  
+29 June : Checking multi bar plot and writing tests and documentation for it.  
+30 June : Checking multi box plot and writing tests and documentation for it.  
+1 July : Checking multi candle-stick plot and writing tests and documentation for it.  
+2 July : Checking multi stacked bar plot and writing tests and documentation for it.  
+3 July - 4 July : Implementing grouped box plot and writing tests and documentation for it.  
+5 July - 6 July : Checking drawing multiple subplots.  
+7 July : Finishing any remaining work, improving documentation and making a list of plots.    
 **Week 7 (8 July - 14 July):**  
-Adding plot and show functions for Magick back-end. Creating tests and documentation for the functions.  
+8 July : Implementing show function in Magick backend.  
+9 July - 10 July : Implementing show function in GR backend.  
+11 July - 12 July : Writing tests and documentation for show function.  
+13 July - 14 July : Implementing a basic plot function with frontend and backend for combining scatter plot and line plot.  
 **Week 8 (15 July - 21 July):**  
-Adding plot and show functions for GR back-end. Creating tests and documentation for the functions.  
+15 July - 16 July : Doing research on fmt argument for plot function to define different types of plots which have their base as scatter plot or line plot.  
+17 July - 21 July : Implementing fmt argument.  
 **Phase 2 Evaluations (22 July - 26 July):**  
-Improving documentation and tests. Submission for evaluation.  
+22 July - 26 July : Testing implemented plots, plot and show functions, improving documentation and submission.  
 **Week 9 (27 July - 28 July):**  
-Writing tests for plot and show functions for both Magick and GR back-end.  
+27 July - 28 July : Writing tests and documentation for plot function.  
 **Week 10 (29 July - 4 August):**  
-Integrating iruby notebooks with Rubyplot with support for Magick back-end.  
+29 July - 2 August : Unavailable to work due to Shifting to France for my undergraduate thesis.  
+3 August - 4 August : Getting familiar with codebase of iruby notebooks and doing research on integrating rubyplot with iruby notebooks.  
 **Week 11(5 August - 11 August):**  
-Extending Rubyplot support to GR back-end. Testing and documentation for inline plotting in iruby notebooks.  
+5 August - 11 August : Integrating rubyplot with iruby notebooks with show method displaying the plot in the iruby notebook itself. Writing tests and documentation for it.  
 **Week 12 (12 August - 18 August):**  
-Improving documentation, creating tutorials for users and writing developer notes and instructions for new developers for an easy start with the library development.  
+12 August - 13 August : Compiling and improving documentation for rubyplot.  
+14 August : Writing developer notes for new contributors to get started with the library.  
+15 August - 18 August : Making iruby notebooks of tutorials for users through which they can get started with the library easily.  
 **Final Evaluations (19 August - 26 August):**  
-Submission for Final Evaluation.
+19 August - 26 August : Finishing any remaining work and submission for final evaluation.  
 
 ## Post GSoC  
 I would like to continue development of Rubyplot to add more plots and more back-ends. I plan to stay active in the SciRuby community and start working on other ongoing projects as well.  
