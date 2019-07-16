@@ -158,13 +158,13 @@ Weekly Deliverables : Improving multi bar plot, multi box plot, multi candle-sti
 5 July - 6 July : Checking drawing multiple subplots.  
 7 July : Finishing any remaining work, improving documentation and making a list of plots.    
 **Week 7 (8 July - 14 July):**  
-Weekly Deliverables : Implementing show function and a base for plot function.
+Weekly Deliverables : Implementing show function and a base for plot function.  
 8 July : Implementing show function in Magick backend.  
 9 July - 10 July : Implementing show function in GR backend.  
 11 July - 12 July : Writing tests and documentation for show function.  
 13 July - 14 July : Implementing a basic plot function with frontend and backend for combining scatter plot and line plot.  
 **Week 8 (15 July - 21 July):**  
-Weekly Deliverables : Improving plot function.
+Weekly Deliverables : Improving plot function.  
 15 July - 16 July : Doing research on fmt argument for plot function to define different types of plots which have their base as scatter plot or line plot.  
 17 July - 21 July : Implementing fmt argument.  
 **Phase 2 Evaluations (22 July - 26 July):**  
