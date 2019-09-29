@@ -68,12 +68,12 @@ Rubyplot started as two GSoC 2018 projects by Pranav Garg(@pgtgrly) and Arafat D
 
 ## Implementation Details
 
-An overview of how the code works is that it first creates the canvas(figure) on which everything will be drawn, then the space for subplots is created in this figure and finally the subplots are added. When a subplot is added, the type of the subplot (i.e. the plot in this particular subplot like bar plot, line plot, etc.), the properties of the subplot, the data for the plots in this subplot, the title for the X axis, Y axis and the subplot itself etc. are defined. After setting the properties of all the subplots, the write or show function is called to actually draw and save or show the figure. During this final step everything is drawn including the Legendbox of the subplots.
+An overview of how the code works is that it first creates the canvas(figure) on which everything will be drawn, then the space for subplots is created in this figure and finally, the subplots are added. When a subplot is added, the type of the subplot (i.e. the plot in this particular subplot like bar plot, line plot, etc.), the properties of the subplot, the data for the plots in this subplot, the title for the X-axis, Y-axis and the subplot itself etc. are defined. After setting the properties of all the subplots, the write or show function is called to actually draw and save or show the figure. During this final step, everything is drawn including the Legendbox of the subplots.
 
-Rubyplot has an back-end agnostic front-end and since the front-end of Rubyplot is set-up new back-ends can be easily added. It is also integrated with IRuby notebooks to allow easy debugging.
+Rubyplot has a back-end agnostic front-end and since the front-end of Rubyplot is set-up new back-ends can be easily added. It is also integrated with IRuby notebooks to allow easy debugging.
 
-An explanation of the example code according to teh steps mentioned is:
-1. First we import Rubyplot and set the back-end as ImageMagick:
+An explanation of the example code according to the steps mentioned is:
+1. First, we import Rubyplot and set the back-end as ImageMagick:
 ```ruby
 require 'rubyplot'
 Rubyplot.set_backend :magick
@@ -84,7 +84,7 @@ Rubyplot.set_backend :magick
 figure = Rubyplot::Figure.new(width: 30, height: 30)
 ```
 
-3. Now we define the properties of the subplots. By default the Figure has only one subplot but the user can set any number of subplots. To set the properties of the subplots, first we choose the subplot and then define the properties of the subplot. The user has teh control over every aspect of the Figure.
+3. Now we define the properties of the subplots. By default, the Figure has only one subplot but the user can set any number of subplots. To set the properties of the subplots, first, we choose the subplot and then define the properties of the subplot. The user has the control over every aspect of the Figure.
 ```ruby
 axes00 = figure.add_subplot! 0,0
 axes00.plot! do |p|
@@ -106,7 +106,7 @@ axes00.square_axes = false
 figure.write('example1.png')
 ```
 
-Thus, in just a few lines of code the user can draw plots. A detailed explanation of the code can be found [here](https://alishdipani.github.io/gsoc2019/2019/06/10/The-Scatter-plot-example/)
+Thus, in just a few lines of code, the user can draw plots. A detailed explanation of the code can be found [here](https://alishdipani.github.io/gsoc2019/2019/06/10/The-Scatter-plot-example/)
 
 ## Codebase
 
@@ -114,7 +114,7 @@ Thus, in just a few lines of code the user can draw plots. A detailed explanatio
 
 # Project deliverables
 
-The Main aim is to develop Rubyplot so that it can be directly used by the users in any application. Since, Rubyplot is inspired by Matplotlib, the goal is to add every functionality of Matplotlib to Rubyplot and even more functionality. Rubyplot should serve the users who would like to use it for data visualization by providing easy and gook-looking plots as well as for scientific computing and applications like Machine Learning by providing image loading, saving and processing. Rubyplot should also support other array types like Nmatrix and Numo.
+The main aim is to develop Rubyplot so that it can be directly used by the users in any application. Since Rubyplot is inspired by Matplotlib, the goal is to add every functionality of Matplotlib to Rubyplot and even more functionality. Rubyplot should serve the users who would like to use it for data visualization by providing easy and gook-looking plots as well as for scientific computing and applications like Machine Learning by providing image loading, saving and processing. Rubyplot should also support other array types like Nmatrix and Numo.
 
 ## Major Deliverables
 The Major deliverables are:
@@ -134,24 +134,42 @@ A detailed timeline with deliverables is as follows:
 * Improve ticks for GR back-end.
 
 ### 4 November - 17 November
+* Improving legends
+* Improving the appearance of plots
 
 ### 18 November - 2 December
+* Improving the appearance of plots
+* Improving tests
 
 ### 3 December - 16 December
+* Improving tests
+* Improving documentation
 
 ### 17 December - 30 December
+* Improving documentation
+* Adding pie chart plot and dot plot
 
 ### 31 December - 14 January
+* Adding voilin plot and radar chart
+* Completing any remaining work and writing intermediate reports
 
 ### 15 January - 26 January
+* Integrating Rubyplot with XND arrays
 
 ### 27 January - 9 February
+* Integrating Rubyplot with Numo
+* Integrating Rubyplot with Nmatrix
 
-### 10 Febrauary - 23 Febrauary
+### 10 February - 23 February
+* Adding Image loading to Rubyplot and conversion to arrays. 
 
-### 24 Febrauary - 13 March
+### 24 February - 13 March
+* Looking into interactive plots
+* Looking into 3D plotting
 
 ## Future work
-
+* Adding interactive plotting
+* Adding 3D plotting
 
 # Mentorship
+I have asked my GSoC mentor [Sameer Deshmukh](https://github.com/v0dro) to advise me on the project. He is the co-author of Rubyplot and a part of Ruby Science Foundation, he is a two-time recipient of Ruby Grant. His details - [email]( sameer.deshmukh93@gmail.com), [website]( http://v0dro.in).
