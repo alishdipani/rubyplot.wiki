@@ -22,7 +22,8 @@ Rubyplot: An advanced plotting library for Ruby
 
 # Project Details
 ## Background
-Rubyplot is a plotting library for ruby inspired from the library Matplotlib for Python. The aim of creating such a library is to create a platform-independent data visualization library to be used with Ruby for scientific computing and web development. For this library to be platform-independent, it should support multiple back-ends commonly used. The front-end should be back-end agnostic. Currently, Rubyplot has been designed in such a way that the front-end is back-end agnostic and currently, it supports two back-ends: [GR](https://gr-framework.org/) and [ImageMagick](https://imagemagick.org/index.php)
+Rubyplot is a plotting library for Ruby inspired from the library Matplotlib for Python. The aim of creating such a library is to create a platform-independent data visualization library to be used with Ruby for scientific computing and web development. For this library to have ruby-like behaviour the front-end is back-end agnostic while having multiple back-ends. The advantage of such an architecture is that it enforces ruby-like behaviour rather than backend-like behaviour while being compatible with multiple platforms.  
+Currently, Rubyplot supports two back-ends: [GR](https://gr-framework.org/) and [ImageMagick](https://imagemagick.org/index.php)
 
 ## Overview
 Rubyplot is a library with which a user can visualize data easily with just a few lines of code while having full control over every aspect of the plot.
@@ -64,9 +65,40 @@ Tutorial for Rubyplot can be found [here](https://nbviewer.jupyter.org/github/al
 
 ## History
 
-Rubyplot started as two GSoC 2018 projects by Pranav Garg(@pgtgrly) and Arafat Dad Khan(@Arafatk) and the mentors from The Ruby Science Foundation(SciRuby), Sameer Deshmukh(@v0dro), John Woods(@mohawkjohn) and Pjotr Prins(@pjotrp). Pranav Garg worked on the GRRuby which had the GR backend and Arafat Dad Khan worked on Ruby Matplotlib which had the ImageMagick backend. The ultimate goal of combining both and creating Rubyplot. After GSoC 2018, Sameer Deshmukh combined both projects and created Rubyplot and he has maintained it ever since. Around April 2019, I started working on Rubyplot as a part of GSoC 2019.
+Rubyplot started as two GSoC 2018 projects by Pranav Garg[(@pgtgrly)](https://github.com/pgtgrly) and Arafat Dad Khan[(@Arafatk)](https://github.com/Arafatk) and the mentors from The Ruby Science Foundation[(SciRuby)](http://sciruby.com/), Sameer Deshmukh[(@v0dro)](https://github.com/v0dro), John Woods[(@mohawkjohn)](https://github.com/mohawkjohn) and Pjotr Prins[(@pjotrp)](https://github.com/pjotrp). Pranav Garg worked on the GRRuby which had the GR backend and Arafat Dad Khan worked on Ruby Matplotlib which had the ImageMagick backend. The ultimate goal of combining both and creating Rubyplot. After GSoC 2018, Sameer Deshmukh combined both projects and created Rubyplot and he has maintained it ever since. Around May 2019, I started working on Rubyplot as a part of GSoC 2019. 
+
+## GSoC 2019
+
+I worked on Rubyplot as a part of GSoC 2019. Details of my contributions are as follows:
+
+### Adding ImageMagick backend
+
+Before my GSoC project, Rubyplot only supported the GR backend. During the first phase of my GSoC, I implemented ImaheMagick backend by using [rmagick](https://rmagick.github.io/) library which has Ruby bindings for ImageMagick. 
+
+I added the support of the following plots for the ImageMagick backend: Scatter plot, Area plot, Bar plot, Bubble plot, Candle-stick plot, Histogram, Line plot, Error-bar plot, Box plot, Multi Bar plot, Multi-Box plot, Multi Candle-stick plot, Multi Stacked-bar plot.  
+Apart from implementing plots, I implemented X and Y ticks and tackled the following issues: Scaling of Figure according to the unit given by the user, conversion of ImageMagick coordinates to Rubyplot coordinates, scaling and rotation of text in a Figure, configuring ImageMagick backend for subplots within the Figure.
+
+### The show and plot functions
+
+During the second phase of my GSoC, I implemented two features:  
+
+1. The show function: show function is called upon the Figure to show the Figure in a pop-up window without saving it, this helps the user to quickly debug the program. It is similar to the show function in Matplotlib.
+
+2. The plot function: Previously Line and Scatter plots existed as two different kinds of plots. However, the crux of plotting both of these is exactly the same, the only difference being that in one kind of plot we have straight lines connected to co-ordinates while in the other the co-ordinates are simply 'decorated'. Thus can be many combinations of these plots, which can be combined together under a single 'plot' interface.  
+So, the plot function can plot combinations of Scatter and Line plots. One special feature of plot function is that the user can specify the `fmt` argument which takes input a string of 3-4 characters to set the scatter plot marker type, line type and the colour of the plot.
+
+### IRuby integration
+
+During the third phase of my GSoC, I integrated Rubyplot to IRuby notebooks. This allows the user to write and debug programs easily and showing the plots inside the IRuby notebook.  
+To decide whether to save the Figure, show Figure in a pop-up or in an IRuby notebook, Rubyplot has the `output_device` variable which is set according to the choice of the user. The user has to call the `Rubyplot.inline` function to change the `output_device` variable to show the Figure inside the notebook.  
+
+### Tutorial
+
+Finally, I created a tutorial for Rubyplot in an IRuby notebook through which any user can quickly get familiar with Rubyplot and can also see the examples of different types of plots. The tutorial can be viewed online [here](https://nbviewer.jupyter.org/github/alishdipani/rubyplot/blob/master/tutorial/magick/Rubyplot_Tutorial%28Magick%29.ipynb).
 
 ## Implementation Details
+
+### Front-end
 
 An overview of how the code works is that it first creates the canvas(figure) on which everything will be drawn, then the space for subplots is created in this figure and finally, the subplots are added. When a subplot is added, the type of the subplot (i.e. the plot in this particular subplot like bar plot, line plot, etc.), the properties of the subplot, the data for the plots in this subplot, the title for the X-axis, Y-axis and the subplot itself etc. are defined. After setting the properties of all the subplots, the write or show function is called to actually draw and save or show the figure. During this final step, everything is drawn including the Legendbox of the subplots.
 
@@ -84,7 +116,7 @@ Rubyplot.set_backend :magick
 figure = Rubyplot::Figure.new(width: 30, height: 30)
 ```
 
-3. Now we define the properties of the subplots. By default, the Figure has only one subplot but the user can set any number of subplots. To set the properties of the subplots, first, we choose the subplot and then define the properties of the subplot. The user has the control over every aspect of the Figure.
+3. Now we define the properties of the subplots. By default, the Figure has only one subplot but the user can set any number of subplots. To set the properties of the subplots, first, we choose the subplot and then define the properties of the subplot. The user has control over every aspect of the Figure.
 ```ruby
 axes00 = figure.add_subplot! 0,0
 axes00.plot! do |p|
@@ -106,7 +138,53 @@ axes00.square_axes = false
 figure.write('example1.png')
 ```
 
-Thus, in just a few lines of code, the user can draw plots. A detailed explanation of the code can be found [here](https://alishdipani.github.io/gsoc2019/2019/06/10/The-Scatter-plot-example/)
+Thus, in just a few lines of code, the user can draw plots. A detailed explanation of the code can be found [here](https://alishdipani.github.io/gsoc2019/2019/06/10/The-Scatter-plot-example/).
+
+### Artist Layer
+
+The front-end interacts with a layer called the artist layer which creates the Objects for different shapes, here in the example, a `Rubyplot::Artist::Line2D` Object is created for drawing the line. This artist layer calls the back-end functions which actually draw the shapes on the Figure.  
+  
+The advantage of having the Artist layer is that we can decide the behaviour of plots without being dependent on the back-end, for example, we can add new plots just by adding more objects of shapes and then configuring the back-end functions accordingly. This layer makes the configuration of back-end according to the front-end easy and also keeps the front-end, back-end agnostic.  
+
+### Back-end
+
+The back-end of Rubyplot is set by the user, the front-end functions call the back-end functions and create the Figure, draw the X and Y axes, draw the legends and draw the shapes as decided by the user, here in this example, lines and circles are drawn. Finally, the back-end saves or shows the Figure after drawing it.  
+  
+Here, the Artist layer for the plot function calls the back-end functions 'draw_markers' and the `Rubyplot::Artist::Line2D` calls the `draw_lines` function. These functions are:
+```ruby
+def draw_markers(x:, y:, type: :default, fill_color: :default, border_color: :default, size: nil)
+  y.each_with_index do |iy, idx_y|
+    ix = transform_x(x: x[idx_y],abs: false)
+    iy = transform_y(y: iy, abs: false)
+    # in GR backend size is multiplied by
+    # nominal size generated on the graphics device
+    # so set the nominal_factor to 15
+    within_window do
+      size[idx_y] *= NOMINAL_FACTOR_MARKERS
+      MARKER_TYPES[type].call(@draw, ix, iy, fill_color, border_color, size[idx_y])
+    end
+  end
+end
+
+def draw_lines(x:, y:, width: 2.0, type: :default, color: :default, opacity: 1.0)
+  within_window do
+    y.each_with_index do |_, idx_y|
+      if idx_y < (y.length - 1)
+        x1 = transform_x(x: x[idx_y], abs: false)
+        y1 = transform_y(y: y[idx_y], abs: false)
+        x2 = transform_x(x: x[idx_y + 1], abs: false)
+        y2 = transform_y(y: y[idx_y + 1], abs: false)
+        LINE_TYPES[type].call(@draw, x1, y1, x2, y2, width, color, opacity)
+      end
+    end
+  end
+end
+```
+
+These functions use the rmagick functions to actually draw the shapes. But, before drawing the shapes, the `within_window` function is called which configures the ImageMagick space to Rubyplot space i.e. the sizes, the coordinates, etc.  
+For the Scatter and Line plot, there are hashes of lambdas which draw different shapes according to the type of marker or the line, for example for a circle marker, a circle is drawn by drawing the shape using rmagick's function (which uses ImageMagick).  
+  
+Similarly, different plots call different back-end functions to draw different shapes and hence draw the Figure as the user decides.
 
 ## Codebase
 
@@ -150,7 +228,7 @@ A detailed timeline with deliverables is as follows:
 * Adding pie chart plot and dot plot
 
 ### 31 December - 14 January
-* Adding voilin plot and radar chart
+* Adding violin plot and radar chart
 * Completing any remaining work and writing intermediate reports
 
 ### 15 January - 26 January
@@ -172,4 +250,5 @@ A detailed timeline with deliverables is as follows:
 * Adding 3D plotting
 
 # Mentorship
-I have asked my GSoC mentor [Sameer Deshmukh](https://github.com/v0dro) to advise me on the project. He is the co-author of Rubyplot and a part of Ruby Science Foundation, he is a two-time recipient of Ruby Grant. His details - [email]( sameer.deshmukh93@gmail.com), [website]( http://v0dro.in).
+[Sameer Deshmukh](https://github.com/v0dro), my GSoC mentor has agreed to mentor me during the grant period. He is the co-author of Rubyplot and a part of Ruby Science Foundation, he is a two-time recipient of Ruby Grant. 
+Contact details - [email]( sameer.deshmukh93@gmail.com), [website]( http://v0dro.in).
