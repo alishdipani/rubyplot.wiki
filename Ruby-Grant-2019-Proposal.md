@@ -192,43 +192,95 @@ Similarly, different plots call different back-end functions to draw different s
 
 # Project deliverables
 
-The main aim is to develop Rubyplot so that it can be directly used by the users in any application. Since Rubyplot is inspired by Matplotlib, the goal is to add every functionality of Matplotlib to Rubyplot and even more functionality. Rubyplot should serve the users who would like to use it for data visualization by providing easy and gook-looking plots as well as for scientific computing and applications like Machine Learning by providing image loading, saving and processing. Rubyplot should also support other array types like Nmatrix and Numo.
+The main aim is to develop Rubyplot so that it can be directly used by the users in any application. Since Rubyplot is inspired by Matplotlib, the goal is to add every functionality of Matplotlib to Rubyplot and even more functionality. Rubyplot should serve the users who would like to use it for data visualization by providing easy and gook-looking plots as well as for scientific computing and applications like Machine Learning by providing image loading, saving and processing. Rubyplot should also support other array types like Nmatrix and Numo for faster computation.
 
 ## Major Deliverables
 The Major deliverables are:
-1. Improving the appearance of the plots.
-2. Adding documentation.
-3. Improving tests.
-4. Adding new types of plots.
-5. Integrate Rubyplot with XND.
-6. Add support for Nmatrix and Numo.
-7. Add Image saving and loading functionality.
+
+### 1. Improving the appearance of the plots:
+
+Currently, Rubyplot can draw rudimentary plots but for it to be used in real-world applications, the appearance of plots needs an improvement. These improvements include fixing bugs as well as enhancements, some of them are listed below:
+* Adding the option to change opacity for GR back-end.  
+* Fixing Line plot bug for ImageMagick back-end: When two lines of different colour are drawn, both lines are drawn of the same colour as the last colour declared.
+* Intelligently determining the location of title for Axes objects.  
+* Fixing the multiple subplot overlap bug: When multiple subplots are drawn in a Figure, the X-axis title of a plot overlaps with the title of a plot directly below it.  
+* Improving the X and Y axes titles for ImageMagick backend, currently the position of the titles are static and the text sizes too. These will be intelligently determined and the text will be scaled according to the size of the Figure.
+* ImageMagick back-end is missing some marker types and line types for Scatter and Line plots, these will be implemented.  
+Specifically, the marker types are: star, solid_star, asterisk, tri_up_down, pentagon, hexagon, heptagon, octagon, star_4, star_5, star_6, star_7 and star_8.  
+The line types are: dashed, dotted, dashed-dotted, dash-2-dot, dash-3-dot, long dashed, longs short dashed, spaced dash, spaced dot, double dot and triple dot.  
+  
+This is not an exhaustive list and any other required enhancements and improvements will be done.
+
+### 2. Improving legends:
+
+Currently, the legends in Rubyplot are static i.e. their position, sizes, text sizes are fixed but they need to adjust themselves according to the plots. The improvements that will be done are:
+* Intelligently determining the position of the legend box.  
+* Adding a border to the colour boxes in the legend box.  
+* Intelligently determining the size of the legend box.  
+* Intelligently determining the size of the text in legend box.
+
+### 3. Improving ticks:
+
+The X and Y axes ticks need major improvements for both the back-ends as well as the Front-end. So, the Front-end will be improved allowing the user to control every aspect of the ticks like the titles of the ticks, the positions, the number of ticks, the sizes, the opacity, etc.  The back-end functions will be implemented accordingly.
+
+### 4. Adding documentation:
+
+Currently, the documentation is not complete. So, the documentation will be completed and a description and some examples will be added for every function.
+
+### 5. Improving tests:
+
+Currently, Rubyplot uses rspec for testing but it has a bug which causes the test to fail when the plots are of a darker colour, the tests should not be colour dependent but they should test the actual plot. This bug will be fixed and new test will be added for functionality which is missing them like the `fmt` argument for the plot function does not have tests yet.
+
+### 6. Adding new types of plots:
+
+Rubyplot currently supports these plots: Scatter plot, Area plot, Bar plot, Bubble plot, Candle-stick plot, Histogram, Line plot, Error-bar plot, Box plot, Multi Bar plot, Multi-Box plot, Multi Candle-stick plot, Multi Stacked-bar plot.  
+New plots will be added which are pie chart plot, radar plot, dot plot, violin plot and a guide will be set-up on how to add new plots for future developers.
+
+
+### 7. Integrate Rubyplot with XND:
+
+For fast and flexible computations and graph plotting, the XND arrays will be used as the storage and algebra backend. This will also help Rubyplot become a better library for scientific computing.
+
+### 8. Add support for Nmatrix and Numo:
+
+Currently, Rubyplot only supports simple Ruby arrays. Support for other arrays types is required for scientific computing applications. This will allow the users to perform any computations on the data with Rubyplot providing the support for visualizing the data.
+
+### 9. Add Image saving and loading functionality:
+
+For Rubyplot to be used as a Machine Learning library, the option for Image loading and saving will be added. This will be similar to the Matplotlib functions `imread` and `imshow` which read images from a file and show it.
+
+### 10. Conversion of Loaded images into different array types:
+
+To perform various computations on the images, the loaded images will have an option to be converted into Nmatrix or Numo arrays so that it can be further used for applications like Machine Learning.  
+
+### 11. Adding Image processing options(Optional):
+
+ImageMagick back-end support image processing functionality, for example the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
+
+### 12. Adding support for interactive plots and 3D plots(**Optional**):
+
+Currently, Rubyplot only supports static 2D plots, but interactive plots and 3D plots are required for better visualization and so research will be done on how to add these functionalities to Rubyplot.
 
 ## Timeline
-A detailed timeline with deliverables is as follows:
+A timeline with deliverables as mentioned above is as follows:
 
 ### 24 October - 3 November
-* Add more properties for ticks like minor tick size and improve tick front-end.
-* Improve ticks for GR back-end.
+* Improving ticks
 
 ### 4 November - 17 November
 * Improving legends
-* Improving the appearance of plots
 
 ### 18 November - 2 December
 * Improving the appearance of plots
-* Improving tests
 
 ### 3 December - 16 December
 * Improving tests
-* Improving documentation
 
 ### 17 December - 30 December
 * Improving documentation
-* Adding pie chart plot and dot plot
 
 ### 31 December - 14 January
-* Adding violin plot and radar chart
+* Adding support for new plots
 * Completing any remaining work and writing intermediate reports
 
 ### 15 January - 26 January
