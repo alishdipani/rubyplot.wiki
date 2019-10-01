@@ -237,17 +237,17 @@ Rubyplot currently supports these plots: Scatter plot, Area plot, Bar plot, Bubb
 New plots will be added which are pie chart plot, radar plot, dot plot, violin plot and a guide will be set-up on how to add new plots for future developers.
 
 
-### 7. Integrate Rubyplot with XND:
+### 7. Integrate Rubyplot with [XND arrays](https://xnd.io/):
 
 For fast and flexible computations and graph plotting, the XND arrays will be used as the storage and algebra backend. This will also help Rubyplot become a better library for scientific computing.
 
-### 8. Add support for Nmatrix and Numo:
+### 8. Add support for [Nmatrix](https://github.com/SciRuby/nmatrix) and [Numo](https://github.com/ruby-numo/numo-narray):
 
 Currently, Rubyplot only supports simple Ruby arrays. Support for other arrays types is required for scientific computing applications. This will allow the users to perform any computations on the data with Rubyplot providing the support for visualizing the data.
 
 ### 9. Add Image saving and loading functionality:
 
-For Rubyplot to be used as a Machine Learning library, the option for Image loading and saving will be added. This will be similar to the Matplotlib functions `imread` and `imshow` which read images from a file and show it.
+For Rubyplot to be used as a Machine Learning library, the option for Image loading and saving will be added. This will be similar to the [Matplotlib functions](https://matplotlib.org/3.1.1/tutorials/introductory/images.html) `imread` and `imshow` which read images from a file and show it.
 
 ### 10. Conversion of Loaded images into different array types:
 
@@ -257,7 +257,7 @@ To perform various computations on the images, the loaded images will have an op
 
 ImageMagick back-end support image processing functionality, for example, the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
 
-### 12. Adding support for interactive plots and 3D plots(**Optional**):
+### 12. Adding support for interactive plots and 3D plots(Optional):
 
 Currently, Rubyplot only supports static 2D plots, but interactive plots and 3D plots are required for better visualization and so research will be done on how to add these functionalities to Rubyplot.
 
