@@ -96,6 +96,14 @@ To decide whether to save the Figure, show Figure in a pop-up or in an IRuby not
 
 Finally, I created a tutorial for Rubyplot in an IRuby notebook through which any user can quickly get familiar with Rubyplot and can also see the examples of different types of plots. The tutorial can be viewed online [here](https://nbviewer.jupyter.org/github/alishdipani/rubyplot/blob/master/tutorial/magick/Rubyplot_Tutorial%28Magick%29.ipynb).
 
+## Related Work
+
+There a lot of data visualization libraries for Ruby like [matplitlib.rb](https://github.com/mrkn/matplotlib.rb), [gruff](https://github.com/topfunky/gruff), [nyaplot](https://github.com/domitry/nyaplot), [plotrb](https://github.com/zuhao/plotrb), [gnuplotrb](https://github.com/SciRuby/gnuplotrb), [numo-gnuplot](https://github.com/ruby-numo/numo-gnuplot), etc.  
+Each of these libraries have their own advantage like plotting interactive and 3D graphs, being compatible with numo, etc.  
+  
+Rubyplot aims to club together all these functions in one place by providing easy to code, good looking plots with a support for a large variety of plots, providing support for Numerical arrays and providing Image processing functionality.  
+While having these advantages over the other libraries, Rubyplot will have a ruby-like interface with support for multiple back-ends and supporting different platforms.
+
 ## Implementation Details
 
 ### Front-end
@@ -255,7 +263,7 @@ To perform various computations on the images, the loaded images will have an op
 
 ### 11. Adding Image processing options(Optional):
 
-ImageMagick back-end support image processing functionality, for example, the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
+ImageMagick back-end supports image processing functionality, for example, the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions, rmagick also supports image processing functions but it is slower and requires more menory than minimagick. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
 
 ### 12. Adding support for interactive plots and 3D plots(Optional):
 
