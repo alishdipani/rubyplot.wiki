@@ -217,7 +217,7 @@ Currently, the legends in Rubyplot are static i.e. their position, sizes, text s
 * Intelligently determining the position of the legend box.  
 * Adding a border to the colour boxes in the legend box.  
 * Intelligently determining the size of the legend box.  
-* Intelligently determining the size of the text in legend box.
+* Intelligently determining the size of the text in the legend box.
 
 ### 3. Improving ticks:
 
@@ -225,11 +225,11 @@ The X and Y axes ticks need major improvements for both the back-ends as well as
 
 ### 4. Adding documentation:
 
-Currently, the documentation is not complete. So, the documentation will be completed and a description and some examples will be added for every function.
+Currently, the documentation is not complete. So, the documentation will be completed and description and some examples will be added for every function.
 
 ### 5. Improving tests:
 
-Currently, Rubyplot uses rspec for testing but it has a bug which causes the test to fail when the plots are of a darker colour, the tests should not be colour dependent but they should test the actual plot. This bug will be fixed and new test will be added for functionality which is missing them like the `fmt` argument for the plot function does not have tests yet.
+Currently, Rubyplot uses rspec for testing but it has a bug which causes the test to fail when the plots are of a darker colour, the tests should not be colour dependent but they should test the actual plot. This bug will be fixed and new tests will be added for functionality which is missing them like the `fmt` argument for the plot function does not have tests yet.
 
 ### 6. Adding new types of plots:
 
@@ -255,7 +255,7 @@ To perform various computations on the images, the loaded images will have an op
 
 ### 11. Adding Image processing options(Optional):
 
-ImageMagick back-end support image processing functionality, for example the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
+ImageMagick back-end support image processing functionality, for example, the [minimagick](https://github.com/minimagick/minimagick) library provides Ruby bindings with quick computations for such functions. A list of Image processing function provided by minimagick is [here](https://www.imagemagick.org/script/mogrify.php). An option for performing these computations on Images will be added to Rubyplot for scientific computing and Machine Learning applications. 
 
 ### 12. Adding support for interactive plots and 3D plots(**Optional**):
 
@@ -277,7 +277,7 @@ A timeline with deliverables as mentioned above is as follows:
 * Improving tests
 
 ### 17 December - 30 December
-* Improving documentation
+* Adding documentation
 
 ### 31 December - 14 January
 * Adding support for new plots
@@ -287,17 +287,18 @@ A timeline with deliverables as mentioned above is as follows:
 * Integrating Rubyplot with XND arrays
 
 ### 27 January - 9 February
-* Integrating Rubyplot with Numo
-* Integrating Rubyplot with Nmatrix
+* Adding support for Nmatrix and Numo
 
 ### 10 February - 23 February
-* Adding Image loading to Rubyplot and conversion to arrays. 
+* Adding support for Nmatrix and Numo
+* Adding Image loading and saving functionality
 
 ### 24 February - 13 March
-* Looking into interactive plots
-* Looking into 3D plotting
+* Adding support for conversion of Loaded images into different array types
+* Completing any remaining work and writing the final report
 
 ## Future work
+* Adding image processing functionality
 * Adding interactive plotting
 * Adding 3D plotting
 
