@@ -278,16 +278,16 @@ A timeline with deliverables as mentioned above is as follows:
 ### 4 November - 17 November
 * Improving legends
 
-### 18 November - 2 December
+### 18 November - 1 December
 * Improving the appearance of plots
 
-### 3 December - 16 December
+### 2 December - 15 December
 * Improving tests
 
-### 17 December - 30 December
+### 16 December - 29 December
 * Adding documentation
 
-### 31 December - 14 January
+### 30 December - 14 January
 * Adding support for new plots
 * Completing any remaining work and writing intermediate reports
 
