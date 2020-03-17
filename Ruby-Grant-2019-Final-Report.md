@@ -18,9 +18,19 @@ Github: [alishdipani](https://github.com/alishdipani)
 
 ## Code
 
+Main Repository : [https://github.com/SciRuby/rubyplot](https://github.com/SciRuby/rubyplot)
+My Repository : [https://github.com/alishdipani/rubyplot](https://github.com/alishdipani/rubyplot)
+Pull Request : [https://github.com/SciRuby/rubyplot/pull/56](https://github.com/SciRuby/rubyplot/pull/56)
+
 ## Installation
 
+
+
 ## Usage
+
+### Plotting
+
+### Image
 
 ## Results
 
