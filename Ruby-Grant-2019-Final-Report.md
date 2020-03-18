@@ -135,6 +135,8 @@ img_copy.imshow # Showing the copied image
 ```
 ![paris_copy.jpeg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/paris_copy.jpg)
 
+Tutorial for Rubyplot Image can be found [here](https://github.com/alishdipani/rubyplot/blob/master/tutorial/magick/Image/Rubyplot_Image_Tutorial(Magick).ipynb)
+
 ## Results
 
 This work has been done to improve Magick backend and general architecture.
@@ -261,6 +263,7 @@ Major deliverables have been completed and Rubyplot can now be used for various 
 ### Ruby Grant 2019
 - Proposal : [Link](https://github.com/alishdipani/rubyplot/wiki/Ruby-Grant-2019-Proposal)
 - Pull Request : [PR#56](https://github.com/SciRuby/rubyplot/pull/56)
+- Rubyplot Image tutorial : [Link](https://github.com/alishdipani/rubyplot/blob/master/tutorial/magick/Image/Rubyplot_Image_Tutorial(Magick).ipynb)
 
 ## Future Work
 
