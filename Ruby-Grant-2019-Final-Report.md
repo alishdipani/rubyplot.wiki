@@ -16,7 +16,7 @@ Github: [alishdipani](https://github.com/alishdipani)
 
 ## Overview
 
-Rubyplot is a plotting library for Ruby inspired from the library Matplotlib for Python. The aim of creating such a library is to create a platform-independent data visualization library to be used with Ruby for scientific computing and web development. For this library to have ruby-like behaviour the front-end is back-end agnostic while having multiple back-ends. The advantage of such an architecture is that it enforces ruby-like behaviour rather than backend-like behaviour while being compatible with multiple platforms.  
+Rubyplot is a plotting library for Ruby inspired from the library Matplotlib for Python. The aim of creating such a library is to create a platform-independent data visualisation library to be used with Ruby for scientific computing and web development. For this library to have ruby-like behaviour, the front-end is back-end agnostic while having multiple back-ends. The advantage of such an architecture is that it enforces ruby-like behaviour rather than backend-like behaviour while being compatible with multiple platforms.  
   
 Currently, Rubyplot supports two back-ends: [GR](https://gr-framework.org/) and [ImageMagick](https://imagemagick.org/index.php)
 
@@ -24,7 +24,7 @@ The main objectives for Rubyplot are:
 1. Provide a large variety of good looking plots which can be used for real-world applications.
 2. Be compatible with multiple backends.
 3. Provide Image loading, saving and Manipulation functionality for Machine Learning applications.
-4. Support different types of arrays for Data visualization and Machine Learning applications.
+4. Support different types of arrays for Data visualisation and Machine Learning applications.
 
 ## Code
 
@@ -33,7 +33,7 @@ My Repository : [https://github.com/alishdipani/rubyplot](https://github.com/ali
 
 ## Installation
 
-Rubyplot is still in development and hence the installation has to be done through source.
+Rubyplot is still in development, and hence the installation has to be done through source.
 
 - Install [rmagick](https://github.com/rmagick/rmagick) and GR from [here](https://gr-framework.org/c.html)
 - Create a symbolic link for GR:  
@@ -59,13 +59,13 @@ export RUBYPLOT_BACKEND="MAGICK"
 These can also be added to `.bashrc` to avoid declaring them each time.
 ## Usage
 
-Rubyplot is a library with which a user can visualize data easily with just a few lines of code while having full control over every aspect of the plot. Images can also be loaded and manipulated easily with just a few lines of code.
+Rubyplot is a library with which a user can visualise data easily with just a few lines of code while having full control over every aspect of the plot. Images can also be loaded and manipulated easily with just a few lines of code.
 
 ### Plotting
 
 Any plot in Rubyplot can be created in 4 easy steps: 
 
-1. Importing Rubyplot and set up important properties for Rubyplot i.e. backend, inline show, etc.
+1. Importing Rubyplot and set up important properties for Rubyplot, i.e. backend, inline show, etc.
 2. Create a Figure(i.e. Canvas) on which the graphs will be plotted
 3. Choose the types of graphs and set their properties like data, title, colour, etc.
 4. Display the graph or save the Figure
@@ -102,7 +102,7 @@ Tutorial for Rubyplot plotting can be found [here](https://nbviewer.jupyter.org/
 
 Any Image can be loaded, manipulated and saved in just a few steps, for example, steps for manipulating an image would be: 
 
-1. The image is read and stored in a Rubyplot::Image object.  
+1. Rubyplot is imported, the image is read and stored in a Rubyplot::Image object.  
 2. Pixels are exported from the image.  
 3. Manipulating the pixels.  
 4. A new Rubyplot::Image object is created with specified rows and columns.  
@@ -111,7 +111,7 @@ Any Image can be loaded, manipulated and saved in just a few steps, for example,
 
 ```ruby
 require 'rubyplot' # Import rubyplot
-require 'numo/narray' # Nmporting Numo narray for manipulation
+require 'numo/narray' # Importing Numo narray for manipulation
 
 img = Rubyplot::Image.new # Creating a new Image Object
 img.imread('paris.jpeg') # Reading an image
@@ -236,11 +236,11 @@ img2_copy_gbr.imshow # Showing the copied image
 ![gbr.png](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/gbr.png)
 ## Conclusion
 
-Major deliverables have been completed and Rubyplot can now be used for various applications. XND array support, adding more plots and some minor improvements have been postponed for later. This is a very brief report but any clarifications or any suggestions for improvement are always very welcome.
+Major deliverables have been completed, and Rubyplot can now be used for various applications. XND array support, adding more plots and some minor improvements have been postponed for later. This is a very brief report, but any clarifications or any suggestions for improvement are always very welcome.
 
 ## More resources
 
-### GsoC 2018
+### GSoC 2018
 - GSoC 2018 project GRRuby by Pranav Garg can be found [here](https://github.com/pgtgrly/GRruby-extension)
 - GSoC 2018 project Ruby Matplotlib by Arafat Dad Khan can be found [here](https://github.com/Arafatk/magick-rubyplot)
 - A talk on Rubyplot by Pranav Garg in RubyConf 2018 can be found [here](https://youtu.be/7QBkckZ1aNQ)
