@@ -78,6 +78,7 @@ This work has been done to improve Magick backend and general architecture.
   - Images can be converted into other formats
   - Pixels can be extracted from images
   - Images can be created by providing values for each map (R = red, G = green, B = blue, A = alpha, C = cyan, Y = yellow, M = magenta, K = black, or I = intensity (for grayscale))  
+  - Added a tutorial for Image class
   - Pixels can be given as a Ruby Array or Numo array
   - Images also support inline plotting in IRuby notebooks
 - Added Support for Numo array
