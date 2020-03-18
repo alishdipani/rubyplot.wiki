@@ -59,9 +59,81 @@ export RUBYPLOT_BACKEND="MAGICK"
 These can also be added to `.bashrc` to avoid declaring them each time.
 ## Usage
 
+Rubyplot is a library with which a user can visualize data easily with just a few lines of code while having full control over every aspect of the plot. Images can also be loaded and manipulated easily with just a few lines of code.
+
 ### Plotting
 
+Any plot in Rubyplot can be created in 4 easy steps: 
+
+1. Importing Rubyplot and set up important properties for Rubyplot i.e. backend, inline show, etc.
+2. Create a Figure(i.e. Canvas) on which the graphs will be plotted
+3. Choose the types of graphs and set their properties like data, title, colour, etc.
+4. Display the graph or save the Figure
+
+An example of Rubyplot is : 
+```ruby
+require 'rubyplot'
+Rubyplot.set_backend :magick
+
+figure = Rubyplot::Figure.new(width: 30, height: 30)
+
+axes00 = figure.add_subplot! 0,0
+axes00.plot! do |p|
+  d = (0..360).step(5).to_a
+  p.data d, d.map { |a| Math.sin(a * Math::PI / 180) }
+  p.fmt = 'ok-'
+  p.marker_fill_color = :white
+  p.marker_size = 0.5
+  p.line_width = 2
+  p.label = "sine"
+end
+
+axes00.title = "A plot function example"
+axes00.square_axes = false
+
+figure.write('example1.png')
+```
+The output of the code is: 
+![Example1](https://raw.githubusercontent.com/alishdipani/alishdipani.github.io/master/_posts/Resources/Wrapping_up_GSoC_2019/example1.png)
+
+Tutorial for Rubyplot plotting can be found [here](https://nbviewer.jupyter.org/github/alishdipani/rubyplot/blob/master/tutorial/magick/Rubyplot_Tutorial%28Magick%29.ipynb)
+
 ### Image
+
+Any Image can be loaded, manipulated and saved in just a few steps, for example, steps for manipulating an image would be: 
+
+1. The image is read and stored in a Rubyplot::Image object.  
+2. Pixels are exported from the image.  
+3. Manipulating the pixels.  
+4. A new Rubyplot::Image object is created with specified rows and columns.  
+5. Manipulated pixels are imported to the Rubyplot::Image object.  
+6. Show the new image.
+
+```ruby
+require 'rubyplot' # Import rubyplot
+require 'numo/narray' # Nmporting Numo narray for manipulation
+
+img = Rubyplot::Image.new # Creating a new Image Object
+img.imread('paris.jpeg') # Reading an image
+img.imshow # Showing the Image
+```
+![paris.jpeg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/paris.jpeg)
+```ruby
+img_pix = img.export_pixels # Exporting pixels from img, map is set as RGB as the image is RGB
+img_pix_narray = Numo::DFloat.cast(img_pix) # Casting exported pixel array as a Numo::DFloat array
+
+# Manipulating Numo array
+img_pix_narray_new = Numo::DFloat.cast(img_pix_narray>(Rubyplot.QuantumRange/3)) * Rubyplot.QuantumRange
+# Choosing pixels which have more intensity than Rubyplot.QuantumRange/3 for each channel
+# Intensity of a pixel ranges from 0 to Rubyplot.QuantumRange
+
+img_copy = Rubyplot::Image.new(img.columns,img.rows) # Creating an Image to copy img with number of columns and rows exported
+img_copy.import_pixels(img_pix_narray_new) # Importing pixels extracted from img
+
+img_copy.imshow # Showing the copied image
+# img_copy.imwrite("paris_copy.jpg") # Image can be written with any format
+```
+![paris_copy.jpeg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/paris_copy.jpg)
 
 ## Results
 
@@ -96,12 +168,70 @@ This work has been done to improve Magick backend and general architecture.
 
 ### Image Examples
 
-#### 1. Copying a part of an image
+#### 1. Copying a grayscale image
+```ruby
+require 'rubyplot' # Import rubyplot
 
-#### 2. Changing channels of an image
+img0 = Rubyplot::Image.new # Creating a new Image Object
+img0.imread('mnist0.jpg') # Reading a MNIST Image
+img0.imshow # Showing the Image
+```
+![mnist0.jpg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/mnist0.jpg)
+```ruby
+img0_pix = img0.export_pixels("I") # Exporting pixels from img0, map is set as intensity(I) as the image is grayscale
 
-#### 3. Manipulating an image
+img0_copy = Rubyplot::Image.new(img0.columns,img0.rows) # Creating an Image to copy img0 with same number of columns and rows
+img0_copy.import_pixels(img0_pix,"I") # Importing pixels extracted from img0
 
+img0_copy.imshow # Showing the copied image
+# img0_copy.imwrite("mnist0_copy.jpg") # Image can be written with any format
+```
+![mnist0_copy.jpg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/mnist0_copy.jpg)
+
+#### 2. Copying a part of an RGB image
+
+```ruby
+require 'rubyplot' # Import Rubyplot
+
+img1 = Rubyplot::Image.new # Creating a new Image Object
+img1.imread('cat.jpg') # Reading an image of a cat
+img1.imshow # Showing the Image
+```
+![cat.jpeg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/cat.jpg)
+```ruby
+img1_pix = img1.export_pixels("RGB",900,50,800,750) # Exporting pixels from img1, map is set as RGB as the image is RGB
+# 800x750 pixels are exported from the position (900,50) i.e. offset is (900,50)
+
+img1_copy = Rubyplot::Image.new(800,750) # Creating an Image to copy img1 with number of columns and rows exported
+img1_copy.import_pixels(img1_pix) # Importing pixels extracted from img1
+
+img1_copy.imshow # Showing the copied image
+# img1_copy.imwrite("cat_copy.jpg") # Image can be written with any format
+```
+![cat_copy.jpeg](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/cat_copy.jpg)
+
+#### 3. Changing channels of an image
+
+```ruby
+require 'rubyplot' # Import Rubyplot
+
+img2 = Rubyplot::Image.new # Creating a new Image Object
+img2.imread('rgb.png') # Reading an image
+img2.imshow # Showing the Image
+```
+![rgb.png](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/rgb.png)
+```ruby
+img2_pix_gbr = img2.export_pixels # Exporting pixels from img2, map is set as RGB as the image is RGB
+
+img2_copy_gbr = Rubyplot::Image.new(img2.columns,img2.rows) # Creating an Image to copy img2 with same number of columns and rows
+img2_copy_gbr.import_pixels(img2_pix_gbr, "GBR") # Importing pixels extracted from img2 in the order GBR
+# Since RGB is imported in order GBR; Red becomes Green, Green Becomes Blue and Blue becomes Red 
+# i.e. RGB -> GBR
+
+img2_copy_gbr.imshow # Showing the copied image
+# img2_copy_gbr.imwrite("gbr.png") # Image can be written with any format
+```
+![gbr.png](https://raw.githubusercontent.com/alishdipani/rubyplot/master/tutorial/magick/Image/gbr.png)
 ## Conclusion
 
 Major deliverables have been completed and Rubyplot can now be used for various applications. XND array support, adding more plots and some minor improvements have been postponed for later. This is a very brief report but any clarifications or any suggestions for improvement are always very welcome.
