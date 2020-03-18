@@ -16,6 +16,15 @@ Github: [alishdipani](https://github.com/alishdipani)
 
 ## Overview
 
+Rubyplot is a plotting library for Ruby inspired from the library Matplotlib for Python. The aim of creating such a library is to create a platform-independent data visualization library to be used with Ruby for scientific computing and web development. For this library to have ruby-like behaviour the front-end is back-end agnostic while having multiple back-ends. The advantage of such an architecture is that it enforces ruby-like behaviour rather than backend-like behaviour while being compatible with multiple platforms.  
+  
+Currently, Rubyplot supports two back-ends: [GR](https://gr-framework.org/) and [ImageMagick](https://imagemagick.org/index.php)
+
+The main objectives for Rubyplot are:
+1. Provide a large variety of good looking plots which can be used for real-world applications.
+2. Be compatible with multiple backends.
+3. Provide Image loading, saving and Manipulation functionality for Machine Learning applications.
+4. Support different types of arrays for Data visualization and Machine Learning applications.
 
 ## Code
 
@@ -87,7 +96,11 @@ This work has been done to improve Magick backend and general architecture.
 
 ### Image Examples
 
-#### 1
+#### 1. Copying a part of an image
+
+#### 2. Changing channels of an image
+
+#### 3. Manipulating an image
 
 ## Conclusion
 
